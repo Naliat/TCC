@@ -576,15 +576,15 @@ function ip_local(df_vagas_c::DataFrame, df_cand_c::DataFrame,
     if usar_poda && termination_status(model) != MOI.OPTIMAL
         passou_limite = true
         cl_str = cluster_id >= 0 ? "Cluster #$cluster_id" : "Cluster"
-        println("\n   ⚠️  [AVISO] $cl_str passou do limite inicial de 300s (status parcial: $status_str após $(round(tempo_exec, digits=1))s).")
-        println("   🚀  Quebrando tempo limite: $cl_str continuará rodando com limite estendido de até 24h até achar a solução ótima...")
+        println("\n   [AVISO] $cl_str passou do limite inicial de 300s (status parcial: $status_str após $(round(tempo_exec, digits=1))s).")
+        println("   Quebrando tempo limite: $cl_str continuará rodando com limite estendido de até 24h até achar a solução ótima...")
         set_time_limit_sec(model, 86400.0)
         t1 = time()
         optimize!(model)
         tempo_extra = time() - t1
         tempo_exec += tempo_extra
         status_str = string(termination_status(model))
-        println("   ✅  $cl_str finalizou no modo estendido! Tempo extra: $(round(tempo_extra, digits=1))s | Tempo total: $(round(tempo_exec, digits=1))s | Status: $status_str")
+        println("   $cl_str finalizou no modo estendido! Tempo extra: $(round(tempo_extra, digits=1))s | Tempo total: $(round(tempo_exec, digits=1))s | Status: $status_str")
     end
 
     df_res, status_str = extrair_solucao_ip(model, x, E, status_str)

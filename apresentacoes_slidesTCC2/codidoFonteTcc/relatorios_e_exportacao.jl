@@ -241,7 +241,7 @@ function exportar_resultado_final_candidatos_csv(
     )
 
     CSV.write(arquivo_csv, df_saida)
-    println("✅ Arquivo de resultado final gerado com sucesso: ", arquivo_csv, " (", nrow(df_saida), " candidatos alocados)")
+    println("Arquivo de resultado final gerado com sucesso: ", arquivo_csv, " (", nrow(df_saida), " candidatos alocados)")
     return df_saida
 end
 

@@ -157,13 +157,11 @@ end
 function exibir_resumo_comparativo(total_vagas::Int, n_aloc_ip::Int, n_aloc_sisu::Int,
                                    n_aloc_lcf::Int, n_aloc_odf::Int,
                                    pb_sisu::Int, pb_lcf::Int, pb_odf::Int, falhas_multiplas::Int)
-    println("----------------------------------------------------------------------")
     println("COMPARATIVO DE CANDIDATOS ALOCADOS (Total de Vagas: $total_vagas):")
     println("  • Fase 1 — Solver IP Local (90 Clusters METIS) : $n_aloc_ip ($(round((n_aloc_ip/total_vagas)*100, digits=2))%)")
     println("  • SiSU Padrão (Gale-Shapley Estrito)           : $n_aloc_sisu ($(round((n_aloc_sisu/total_vagas)*100, digits=2))%)")
     println("  • Heurística LCF (MAX-HRT Incremental)         : $n_aloc_lcf ($(round((n_aloc_lcf/total_vagas)*100, digits=2))%) [+$((n_aloc_lcf - n_aloc_ip)) pós-IP | $(n_aloc_lcf - n_aloc_sisu >= 0 ? "+" : "")$(n_aloc_lcf - n_aloc_sisu) vs SiSU]")
     println("  • Heurística ODF (MAX-HRT Incremental)         : $n_aloc_odf ($(round((n_aloc_odf/total_vagas)*100, digits=2))%) [+$((n_aloc_odf - n_aloc_ip)) pós-IP | $(n_aloc_odf - n_aloc_sisu >= 0 ? "+" : "")$(n_aloc_odf - n_aloc_sisu) vs SiSU]")
-    println("----------------------------------------------------------------------")
     println("Pares Bloqueantes (SiSU Padrão - Estrito): $pb_sisu")
     println("Pares Bloqueantes (LCF - MAX-HRT): $pb_lcf")
     println("Pares Bloqueantes (ODF - MAX-HRT): $pb_odf")
@@ -225,7 +223,7 @@ function exportar_todos_resultados_finais!(df_vagas_completo::DataFrame, df_cand
         end
     end
 
-    println("\n✅ Todos os arquivos e relatórios foram salvos com sucesso na pasta $pasta_resultados/!")
+    println("\nTodos os arquivos e relatórios foram salvos com sucesso na pasta $pasta_resultados/!")
 end
 
 function main()
@@ -434,7 +432,7 @@ function avaliar_impacto_k(; ks::Vector{Int} = [2, 3, 4, 5, 10, 20, 50, 70, 90, 
     end
 
     salvar_relatorio_impacto_k(resultados_k, arq_txt, arq_csv)
-    println("\n✅ Relatório de impacto de K salvo em: $arq_txt e $arq_csv")
+    println("\nRelatório de impacto de K salvo em: $arq_txt e $arq_csv")
 end
 
 if abspath(PROGRAM_FILE) == @__FILE__
