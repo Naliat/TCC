@@ -5,9 +5,7 @@ function exportar_relatorio_memoria(snapshots::Vector{Float64}, estatisticas_sol
     pico_os = Sys.maxrss() / (1024^2)
 
     open(arquivo, "w") do io
-        println(io, "======================================================================")
         println(io, "     RELATÓRIO DE COMPLEXIDADE ESPACIAL (RAM) - MAX-HRT")
-        println(io, "======================================================================")
         println(io, "[1] MÉTRICAS GLOBAIS DE EXECUÇÃO")
         println(io, "Limite Inferior (Mínimo)            : ", round(min_mem, digits=2), " MB")
         println(io, "Limite Superior (Pico Algorítmico)  : ", round(max_mem, digits=2), " MB")
@@ -21,7 +19,6 @@ function exportar_relatorio_memoria(snapshots::Vector{Float64}, estatisticas_sol
         else
             println(io, "Estatísticas do solver não coletadas nesta execução.")
         end
-        println(io, "======================================================================")
     end
 end
 
@@ -52,9 +49,7 @@ function exportar_relatorio_final_oficial(tempo_exec, total_cand, total_vagas, a
                                           n_aloc_ip::Int=0, n_aloc_sisu::Int=0, n_aloc_lcf::Int=0, n_aloc_odf::Int=0,
                                           logs_solver::Vector=Any[])
     open(arquivo, "w") do io
-        println(io, "======================================================================")
         println(io, "          RELATÓRIO OFICIAL MAX-HRT HÍBRIDO (SiSU 2023)")
-        println(io, "======================================================================")
         println(io, "Tempo de Execução : ", round(tempo_exec, digits=2), " segundos")
         println(io, "Modo de Execução  : ", USAR_PODA ? "COM PRÉ-PROCESSAMENTO POR FLUXO EM REDE (Pettersson et al., 2021)" : "SEM PRÉ-PROCESSAMENTO (Instância Bruta nos Clusters)")
         println(io, "Total Candidatos  : ", total_cand)
@@ -79,7 +74,6 @@ function exportar_relatorio_final_oficial(tempo_exec, total_cand, total_vagas, a
             println(io, "----------------------------------------------------------------------")
         end
         println(io, "Status: ", pb == 0 && falhas == 0 ? "SUCESSO! MATCHING FRACAMENTE ESTÁVEL E MAXIMIZADO." : "ATENÇÃO: INCONSISTÊNCIAS DETECTADAS nas restrições matemáticas.")
-        println(io, "======================================================================")
     end
 end
 
@@ -105,9 +99,7 @@ function auditar_remanejamento_cotas(matching, linhas_por_cid, arquivo)
     end
 
     open(arquivo, "w") do io
-        println(io, "==================================================")
         println(io, " RELATÓRIO DE REMANEJAMENTO DE COTAS (MAX-HRT)")
-        println(io, "==================================================")
         println(io, "Total de Candidatos Remanejados: ", total_remapeados)
         println(io, "--------------------------------------------------")
         println(io, "DETALHAMENTO POR COTA (ORIGEM -> DESTINO):")
@@ -116,7 +108,6 @@ function auditar_remanejamento_cotas(matching, linhas_por_cid, arquivo)
         for ((origem, destino), qtd) in pares_ordenados
             println(io, rpad(origem, 12), " -> ", rpad(destino, 12), " : ", qtd, " candidato(s)")
         end
-        println(io, "==================================================")
     end
 end
 

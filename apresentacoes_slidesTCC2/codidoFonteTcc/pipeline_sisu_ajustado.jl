@@ -309,10 +309,8 @@ function salvar_relatorio_impacto_k(resultados_k::Vector{NamedTuple}, arq_txt::S
     CSV.write(arq_csv, df_out)
 
     open(arq_txt, "w") do io
-        println(io, "==============================================================================================================================")
         println(io, " RELATÓRIO DO IMPACTO DO NÚMERO DE CLUSTERS (K) NO NÚMERO DE CANDIDATOS ALOCADOS E DE FRONTEIRA (OBJETIVO ESPECÍFICO 3)")
         println(io, " Base Nacional SISU 2023: 1.073.024 candidatos | 226.349 vagas | 6.402 cursos")
-        println(io, "==============================================================================================================================")
         println(io, rpad("K", 6),
                     rpad("Fronteira", 12),
                     rpad("Internos", 12),
@@ -339,7 +337,6 @@ function salvar_relatorio_impacto_k(resultados_k::Vector{NamedTuple}, arq_txt::S
                 "$(r.TEMPO_SOLVER_S)s"
             )
         end
-        println(io, "==============================================================================================================================")
     end
 end
 
